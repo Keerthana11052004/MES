@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Reprint API</title>
+</head>
+<body>
+    <h1>Test Reprint API</h1>
+    <button onclick="testReprintRequest()">Test Reprint Request</button>
+    <div id="result"></div>
+
+    <script>
+        async function testReprintRequest() {
+            const url = 'http://localhost:5000/api/reprint-requests';
+            
+            const data = {
+                part_number: "12345",
+                product_name: "Test Product",
+                reason: "Label damaged",
+                selected_labels: [
+                    {
+                        id: 34,
+                        serial_number: "VT254900005"
+                    }
+                ]
+            };
+            
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await response.json();
+                document.getElementById('result').innerHTML = `
+                    <h2>Response</h2>
+                    <p>Status: ${response.status}</p>
+                    <pre>${JSON.stringify(result, null, 2)}</pre>
+                `;
+            } catch (error) {
+                document.getElementById('result').innerHTML = `
+                    <h2>Error</h2>
+                    <p>${error.message}</p>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

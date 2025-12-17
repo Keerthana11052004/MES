@@ -1,0 +1,457 @@
+.quality-approvals-container {
+  padding: 20px;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+.quality-approvals-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.quality-approvals-header h1 {
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.quality-approvals-header p {
+  color: #666;
+  font-size: 16px;
+}
+
+.quality-approvals-content {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  width: 100%;
+  max-width: none;
+  overflow-x: auto;
+}
+
+.loading {
+  text-align: center;
+  padding: 40px;
+  font-size: 18px;
+  color: #666;
+}
+
+.error-message {
+  background-color: #f8d7da;
+  color: #721c24;
+  padding: 12px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+  border: 1px solid #f5c6cb;
+}
+
+.approvals-list h2 {
+  color: #333;
+  margin: 30px 0 20px 0;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #eee;
+}
+
+.no-approvals {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+}
+
+.approvals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.approval-card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+  background: #fafafa;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+}
+
+.approval-card.approved {
+  border-left: 5px solid #28a745;
+}
+
+.approval-card.rejected {
+  border-left: 5px solid #dc3545;
+}
+
+.approval-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.approval-header h3 {
+  margin: 0;
+  color: #333;
+}
+
+.status {
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.status.pending {
+  background-color: #ffc107;
+  color: #212529;
+}
+
+.status.approved {
+  background-color: #28a745;
+  color: white;
+}
+
+.status.rejected {
+  background-color: #dc3545;
+  color: white;
+}
+
+.approval-details p {
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.approval-details strong {
+  display: inline-block;
+  width: 120px;
+}
+
+.approval-image {
+  margin: 15px 0;
+}
+
+.approval-image img {
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  margin-top: 5px;
+}
+
+.approval-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #eee;
+}
+
+.approve-button {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  flex: 1;
+}
+
+.approve-button:hover {
+  background-color: #218838;
+}
+
+.reject-button {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  flex: 1;
+}
+
+.reject-button:hover {
+  background-color: #c82333;
+}
+
+.processed-approvals {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  gap: 20px;
+}
+
+/* Table Styles */
+.approvals-table-container {
+  overflow-x: auto;
+  margin-bottom: 30px;
+  width: 100%;
+  max-width: none;
+}
+
+.approvals-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  min-width: 800px; /* Ensure table has minimum width to prevent columns from becoming too narrow */
+}
+
+.approvals-table th,
+.approvals-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #e0e0e0;
+  white-space: nowrap; /* Prevent text wrapping to maintain column widths */
+}
+
+.approvals-table th {
+  background-color: #0b75b9;
+  color: white;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 14px;
+  position: sticky; /* Make header sticky */
+  top: 0;
+}
+
+/* Ensure action column is always visible */
+.approvals-table th:last-child,
+.approvals-table td:last-child {
+  width: 120px; /* Fixed width for action column */
+  text-align: center;
+}
+
+.approvals-table tbody tr:hover {
+  background-color: #f5f5f5;
+}
+
+.approvals-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table-actions {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+}
+
+.approve-button.small,
+.reject-button.small {
+  padding: 5px 10px;
+  font-size: 12px;
+  flex: none;
+  min-width: 70px; /* Minimum width for buttons */
+}
+
+/* Responsive table */
+@media (max-width: 768px) {
+  .approvals-table {
+    font-size: 14px;
+    min-width: 600px; /* Reduced minimum width for mobile */
+  }
+  
+  .approvals-table th,
+  .approvals-table td {
+    padding: 8px 10px;
+  }
+  
+  .table-actions {
+    flex-direction: row; /* Keep buttons in a row */
+    flex-wrap: wrap; /* Allow wrapping if needed */
+    gap: 3px;
+  }
+  
+  .approve-button.small,
+  .reject-button.small {
+    width: auto; /* Auto width instead of 100% */
+    margin-bottom: 0;
+    padding: 4px 8px;
+    font-size: 11px;
+    min-width: 60px;
+  }
+  
+  /* Reduce padding on mobile */
+  .quality-approvals-container {
+    padding: 10px;
+  }
+  
+  .quality-approvals-content {
+    padding: 15px;
+  }
+}
+
+/* Extra small devices */
+@media (max-width: 480px) {
+  .approvals-table {
+    min-width: 500px;
+  }
+  
+  .table-actions {
+    gap: 2px;
+  }
+  
+  .approve-button.small,
+  .reject-button.small {
+    padding: 3px 6px;
+    font-size: 10px;
+    min-width: 50px;
+  }
+}
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  max-width: 500px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.modal-header h2 {
+  margin: 0;
+  color: #333;
+}
+
+.close-button {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #666;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.close-button:hover {
+  color: #333;
+}
+
+.modal-body {
+  padding: 1.5rem;
+}
+
+.reject-reason-textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-family: inherit;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.modal-footer {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid #e0e0e0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.modal-footer button {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.modal-footer .secondary-button {
+  background-color: #6c757d;
+  color: white;
+}
+
+.modal-footer .secondary-button:hover {
+  background-color: #5a6268;
+}
+
+.modal-footer .reject-button {
+  background-color: #dc3545;
+  color: white;
+}
+
+.modal-footer .reject-button:hover {
+  background-color: #c82333;
+}
+
+/* Tab Styles */
+.tabs {
+  display: flex;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #ddd;
+}
+
+.tab-button {
+  padding: 10px 20px;
+  background-color: #f8f9fa;
+  border: 1px solid #ddd;
+  border-bottom: none;
+  border-radius: 4px 4px 0 0;
+  cursor: pointer;
+  margin-right: 5px;
+  font-weight: 500;
+  color: #000; /* Black text color */
+}
+
+.tab-button.active {
+  background-color: #000; /* Black background for active tab */
+  color: white;
+  border-color: #000;
+}
+
+.tab-button:hover:not(.active) {
+  background-color: #e9ecef;
+}
+
+/* Status Badges */
+.status-badge {
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.status-pending {
+  background-color: #ffc107;
+  color: #212529;
+}
+
+.status-approved {
+  background-color: #28a745;
+  color: white;
+}
+
+.status-rejected {
+  background-color: #dc3545;
+  color: white;
+}
