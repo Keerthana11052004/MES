@@ -121,39 +121,30 @@ function App() {
         </header>
 
         <main className="dashboard-content">
-          {/* For quality users, show both Quality Approvals and Reprint Approvals pages */}
-          {currentUser?.role === 'quality' ? (
-            <>
-              {activeMenu === 'quality-approvals' && <QualityApprovals currentUser={currentUser} />}
-              {activeMenu === 'quality-reprint-approvals' && <QualityReprintApprovals currentUser={currentUser} />}
-            </>
-          ) : (
-            <>
-              {activeMenu === 'sequences' && <Sequences />}
-              {activeMenu === 'serial-design' && (
-                <SerialNumberDesign 
-                  showNotification={(message, type) => setNotification({ message, type, visible: true })} 
-                />
-              )}
-              {activeMenu === 'labels' && <LabelEditor />}
-              {activeMenu === 'printing' && <LabelPrinting />} {/* Added LabelPrinting component */}
-              {activeMenu === 'quality-approvals' && currentUser?.role === 'quality' && <QualityApprovals currentUser={currentUser} />} {/* Added QualityApprovals component */}
-              {activeMenu === 'quality-reprint-approvals' && currentUser?.role === 'quality' && <QualityReprintApprovals currentUser={currentUser} />} {/* Added QualityReprintApprovals component */}
+          {/* Render all pages based on active menu selection */}
+          {activeMenu === 'sequences' && <Sequences />}
+          {activeMenu === 'serial-design' && (
+            <SerialNumberDesign 
+              showNotification={(message, type) => setNotification({ message, type, visible: true })} 
+            />
+          )}
+          {activeMenu === 'labels' && <LabelEditor />}
+          {activeMenu === 'printing' && <LabelPrinting />}
+          {activeMenu === 'quality-approvals' && <QualityApprovals currentUser={currentUser} />}
+          {activeMenu === 'quality-reprint-approvals' && <QualityReprintApprovals currentUser={currentUser} />}
 
-              {activeMenu === 'reports' && (
-                <div className="coming-soon">
-                  <h2>Reports</h2>
-                  <p>This section is coming soon...</p>
-                </div>
-              )}
-              
-              {activeMenu === 'quality-approvals' && currentUser?.role !== 'quality' && (
-                <div className="access-denied">
-                  <h2>Access Denied</h2>
-                  <p>You don't have permission to access this section.</p>
-                </div>
-              )}
-            </>
+          {activeMenu === 'reports' && (
+            <div className="coming-soon">
+              <h2>Reports</h2>
+              <p>This section is coming soon...</p>
+            </div>
+          )}
+          
+          {activeMenu === 'quality-approvals' && currentUser?.role !== 'quality' && (
+            <div className="access-denied">
+              <h2>Access Denied</h2>
+              <p>You don't have permission to access this section.</p>
+            </div>
           )}
         </main>
       </div>

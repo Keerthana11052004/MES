@@ -2,7 +2,7 @@ import requests
 import json
 
 # Test the login endpoint
-url = "http://localhost:5000/api/login"
+url = "http://localhost:5005/mes_label/api/login"
 data = {
     "username": "admin",
     "password": "admin123"

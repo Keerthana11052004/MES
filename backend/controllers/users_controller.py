@@ -35,7 +35,7 @@ def init_users_routes(app, get_db_connection, app_prefix=''):
                 
                 # Create new user
                 cursor.execute(
-                    "INSERT INTO users (username, password_hash, created_at) VALUES (%s, %s, %s)",
+                    "INSERT INTO users (username, password, created_at) VALUES (%s, %s, %s)",
                     (username, hashed_password, datetime.now())
                 )
                 connection.commit()
@@ -62,7 +62,7 @@ def init_users_routes(app, get_db_connection, app_prefix=''):
             connection = get_db_connection()
             with connection.cursor() as cursor:
                 cursor.execute(
-                    "SELECT * FROM users WHERE username = %s AND password_hash = %s",
+                    "SELECT * FROM users WHERE username = %s AND password = %s",
                     (username, hashed_password)
                 )
                 user_data = cursor.fetchone()
@@ -74,8 +74,9 @@ def init_users_routes(app, get_db_connection, app_prefix=''):
             # Store user in session
             session['user_id'] = user_data['id']
             session['username'] = user_data['username']
+            session['role'] = user_data['role']
             
-            return jsonify({'message': 'Login successful', 'user': {'id': user_data['id'], 'username': user_data['username']}})
+            return jsonify({'message': 'Login successful', 'user': {'id': user_data['id'], 'username': user_data['username'], 'role': user_data['role']}})
         except Exception as e:
             return jsonify({'error': str(e)}), 500
 
@@ -90,11 +91,12 @@ def init_users_routes(app, get_db_connection, app_prefix=''):
         """Get current logged in user"""
         user_id = session.get('user_id')
         username = session.get('username')
+        role = session.get('role')
         
         if not user_id or not username:
             return jsonify({'error': 'Not authenticated'}), 401
         
-        return jsonify({'id': user_id, 'username': username})
+        return jsonify({'id': user_id, 'username': username, 'role': role})
 
     @app.route(f'{api_prefix}/users', methods=['GET'])
     def get_users():
